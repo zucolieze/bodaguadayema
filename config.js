@@ -55,6 +55,9 @@ window.INVITACION = {
     mostrar: true,
     titulo: "Dress code",
     texto: "[Ej: Elegante sport]",
+    // Nota al pie (vacío = no se muestra)
+    nota:
+      "El blanco está reservado exclusivamente para la novia. Y no, el marfil, el crema, el hueso, el perla y el “es beige clarito, no se nota” tampoco cuentan. Ya sabemos que te queda divino, pero ese día no. 😉",
   },
 
   regalos: {

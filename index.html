@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Guada & Ema · Nos casamos</title>
+  <meta name="description" content="Invitación al casamiento de Guada y Ema" />
+  <meta name="theme-color" content="#f7f3ec" />
+  <!-- Vista previa al compartir por WhatsApp: cambiar og:image por una foto (URL absoluta) -->
+  <meta property="og:title" content="Guada & Ema · ¡Nos casamos!" />
+  <meta property="og:description" content="Te invitamos a celebrar con nosotros." />
+  <meta property="og:type" content="website" />
+  <!-- <meta property="og:image" content="https://TU-DOMINIO.vercel.app/img/portada.jpg" /> -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== PORTADA ===== -->
+  <header class="hero">
+    <div class="hero__media" id="hero-media"></div>
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <p class="eyebrow" data-bind="novios.frase"></p>
+      <h1 class="hero__names">
+        <span data-bind="novios.nombre1"></span>
+        <span class="amp">&amp;</span>
+        <span data-bind="novios.nombre2"></span>
+      </h1>
+      <p class="hero__date" id="hero-date"></p>
+    </div>
+    <a href="#bienvenida" class="scroll-hint" aria-label="Bajar">
+      <span></span>
+    </a>
+  </header>
+
+  <main>
+    <!-- ===== BIENVENIDA ===== -->
+    <section class="section reveal" id="bienvenida">
+      <div class="ornament" aria-hidden="true">✦</div>
+      <h2 class="title" data-bind="bienvenida.titulo"></h2>
+      <p class="lead" data-bind="bienvenida.texto"></p>
+    </section>
+
+    <!-- ===== CUENTA REGRESIVA ===== -->
+    <section class="section section--tint reveal">
+      <p class="eyebrow">Faltan</p>
+      <div class="countdown" id="countdown">
+        <div><strong data-cd="d">--</strong><span>días</span></div>
+        <div><strong data-cd="h">--</strong><span>horas</span></div>
+        <div><strong data-cd="m">--</strong><span>min</span></div>
+        <div><strong data-cd="s">--</strong><span>seg</span></div>
+      </div>
+      <a class="btn btn--ghost" id="btn-calendar" target="_blank" rel="noopener">Agendar en el calendario</a>
+    </section>
+
+    <!-- ===== DÓNDE Y CUÁNDO ===== -->
+    <section class="section reveal" id="donde">
+      <div class="ornament" aria-hidden="true">✦</div>
+      <h2 class="title">¿Dónde y cuándo?</h2>
+      <div id="eventos" class="events"></div>
+    </section>
+
+    <!-- ===== GALERÍA ===== -->
+    <section class="section section--flush reveal" id="galeria-section">
+      <div class="gallery" id="galeria"></div>
+    </section>
+
+    <!-- ===== DRESS CODE ===== -->
+    <section class="section reveal" id="dresscode">
+      <div class="ornament" aria-hidden="true">✦</div>
+      <h2 class="title" data-bind="dressCode.titulo"></h2>
+      <p class="lead" data-bind="dressCode.texto"></p>
+    </section>
+
+    <!-- ===== MÚSICA ===== -->
+    <section class="section section--tint reveal" id="musica">
+      <div class="ornament" aria-hidden="true">♪</div>
+      <h2 class="title" data-bind="musica.titulo"></h2>
+      <p class="lead" data-bind="musica.texto"></p>
+
+      <div id="spotify" class="spotify"></div>
+
+      <form class="form" id="form-musica" novalidate>
+        <div class="field">
+          <label for="m-cancion">Canción</label>
+          <input id="m-cancion" name="cancion" type="text" maxlength="150" required placeholder="Nombre de la canción" />
+        </div>
+        <div class="field">
+          <label for="m-artista">Artista</label>
+          <input id="m-artista" name="artista" type="text" maxlength="150" placeholder="¿De quién es?" />
+        </div>
+        <div class="field">
+          <label for="m-nombre">Tu nombre <small>(opcional)</small></label>
+          <input id="m-nombre" name="nombre" type="text" maxlength="100" autocomplete="name" />
+        </div>
+        <!-- anti-spam: los humanos no ven este campo -->
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn" type="submit">Sugerir canción</button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- ===== REGALOS ===== -->
+    <section class="section reveal" id="regalos">
+      <div class="ornament" aria-hidden="true">✦</div>
+      <h2 class="title" data-bind="regalos.titulo"></h2>
+      <p class="lead" data-bind="regalos.texto"></p>
+      <button class="btn btn--ghost" type="button" id="btn-regalos" aria-expanded="false">Ver datos</button>
+      <dl class="gift" id="regalos-datos" hidden></dl>
+    </section>
+
+    <!-- ===== CONFIRMACIÓN ===== -->
+    <section class="section section--dark reveal" id="confirmar">
+      <div class="ornament" aria-hidden="true">✦</div>
+      <h2 class="title" data-bind="confirmacion.titulo"></h2>
+      <p class="lead">
+        <span data-bind="confirmacion.texto"></span>
+        <strong data-bind="confirmacion.fechaLimite"></strong>
+      </p>
+
+      <form class="form" id="form-rsvp" novalidate>
+        <div class="field">
+          <label for="r-nombre">Nombre y apellido</label>
+          <input id="r-nombre" name="nombre" type="text" maxlength="100" required autocomplete="name" placeholder="¿Quién confirma?" />
+        </div>
+
+        <fieldset class="field choice">
+          <legend>¿Venís?</legend>
+          <label class="pill"><input type="radio" name="asiste" value="si" checked /><span>¡Sí, voy!</span></label>
+          <label class="pill"><input type="radio" name="asiste" value="no" /><span>No puedo ir</span></label>
+        </fieldset>
+
+        <div class="field">
+          <label for="r-mensaje">Sugerencias o comentarios <small>(opcional)</small></label>
+          <textarea id="r-mensaje" name="mensaje" rows="4" maxlength="1000" placeholder="Restricciones alimentarias, un mensaje para los novios, lo que quieras…"></textarea>
+        </div>
+
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn btn--light" type="submit">Confirmar</button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- ===== CIERRE ===== -->
+  <footer class="footer">
+    <p class="footer__text" data-bind="cierre.texto"></p>
+    <p class="footer__sign" data-bind="cierre.firma"></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

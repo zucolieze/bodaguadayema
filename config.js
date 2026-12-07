@@ -1,0 +1,97 @@
+/* =========================================================================
+   CONFIGURACIÓN DE LA INVITACIÓN
+   -------------------------------------------------------------------------
+   Todo lo que hay que personalizar está acá. No hace falta tocar el HTML.
+   - Textos: reemplazá lo que está entre comillas.
+   - Imágenes: poné la ruta (ej: "img/portada.jpg") o una URL.
+     Si queda vacía (""), se muestra un recuadro "hueco" para la foto.
+   - Si una sección no se usa, poné `mostrar: false`.
+   ========================================================================= */
+
+window.INVITACION = {
+  novios: {
+    nombre1: "Guada",
+    nombre2: "Ema",
+    // Frase corta debajo de los nombres
+    frase: "¡Nos casamos!",
+  },
+
+  // Fecha y hora del evento (formato: AAAA-MM-DDTHH:MM, hora local Argentina)
+  fecha: "2027-03-20T18:00",
+  zonaHoraria: "-03:00",
+
+  imagenes: {
+    portada: "",            // Foto principal (vertical queda mejor)
+    galeria: ["", "", ""],  // Agregá o quitá elementos según la cantidad de fotos
+  },
+
+  bienvenida: {
+    titulo: "Queremos compartirlo con vos",
+    texto:
+      "[Texto de bienvenida de Guada y Ema. Por ejemplo: una frase, una cita o unas palabras sobre lo que significa para ellos este día.]",
+  },
+
+  // Lugares. Con poner la dirección alcanza: el mapa y el botón "Cómo llegar"
+  // se generan solos. Si tienen el link exacto de Google Maps
+  // (Compartir → Copiar vínculo), pegalo en `linkMaps` y se usa ese.
+  eventos: [
+    {
+      titulo: "Ceremonia",
+      hora: "18:00 hs",
+      lugar: "[Nombre del lugar]",
+      direccion: "Plaza de Mayo, Buenos Aires, Argentina",
+      linkMaps: "",
+    },
+    {
+      titulo: "Fiesta",
+      hora: "20:00 hs",
+      lugar: "[Nombre del salón]",
+      direccion: "Obelisco, Buenos Aires, Argentina",
+      linkMaps: "",
+    },
+  ],
+
+  dressCode: {
+    mostrar: true,
+    titulo: "Dress code",
+    texto: "[Ej: Elegante sport]",
+  },
+
+  regalos: {
+    mostrar: true,
+    titulo: "Regalos",
+    texto:
+      "Tu presencia es nuestro mejor regalo. Si además querés hacernos un presente, te dejamos nuestros datos:",
+    datos: [
+      { etiqueta: "Alias", valor: "[alias.de.ejemplo]" },
+      { etiqueta: "CBU", valor: "[0000000000000000000000]" },
+      { etiqueta: "Titular", valor: "[Nombre Apellido]" },
+    ],
+  },
+
+  musica: {
+    titulo: "¿Qué no puede faltar?",
+    texto:
+      "Armamos una playlist para la fiesta. Escuchala y sugerinos esa canción que te hace salir a la pista.",
+    // Link de la playlist de Spotify (Compartir → Copiar enlace).
+    // Vacío = se muestra el hueco reservado.
+    playlistSpotify:
+      "https://open.spotify.com/playlist/0suN0t634e4EUf7e0MJx07?si=Or_nQjltRuq5RBY0BLjtYA&utm_source=whatsapp&pi=Uywxf5EgR6iEQ&pt=3bbe048fb0cfe3f3dd86a59c2291304a",
+    // Link de invitación a la playlist colaborativa (el que dice "Unite y editala").
+    // Si está, aparece un botón para que los invitados se sumen y agreguen temas.
+    // Vacío = no se muestra el botón.
+    linkColaborativo:
+      "https://open.spotify.com/playlist/0suN0t634e4EUf7e0MJx07?si=Or_nQjltRuq5RBY0BLjtYA&utm_source=whatsapp&pi=Uywxf5EgR6iEQ&pt=3bbe048fb0cfe3f3dd86a59c2291304a",
+  },
+
+  confirmacion: {
+    titulo: "Confirmá tu asistencia",
+    texto: "Nos ayuda mucho que nos confirmes antes del",
+    fechaLimite: "[1 de marzo]",
+  },
+
+  cierre: {
+    texto: "¡Te esperamos!",
+    firma: "Guada & Ema",
+  },
+};

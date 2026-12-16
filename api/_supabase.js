@@ -34,14 +34,15 @@ function motivoDe(status, text) {
 
 // Llamada genérica a la API REST. `path` incluye tabla y filtros,
 // ej: "confirmaciones?id=eq.3". Devuelve el JSON (o null si no hay cuerpo).
-async function request(method, path, body) {
+async function request(method, path, body, devolver = true) {
   if (!SB_URL || !SB_KEY) {
     throw new SupabaseError("faltan_variables", `url=${!!SB_URL} key=${!!SB_KEY}`);
   }
   const headers = { apikey: SB_KEY, "Content-Type": "application/json" };
   // Las claves nuevas (sb_...) no son JWT y no van en Authorization
   if (!SB_KEY.startsWith("sb_")) headers.Authorization = `Bearer ${SB_KEY}`;
-  if (method !== "GET") headers.Prefer = "return=representation";
+  // "representation" necesita permiso de lectura; con la clave pública solo se puede insertar
+  if (method !== "GET") headers.Prefer = devolver ? "return=representation" : "return=minimal";
 
   let res;
   try {
@@ -59,7 +60,7 @@ async function request(method, path, body) {
 }
 
 async function insert(table, row) {
-  await request("POST", table, row);
+  await request("POST", table, row, false);
 }
 
 // Respuesta de error estándar: el motivo ayuda a diagnosticar desde el navegador

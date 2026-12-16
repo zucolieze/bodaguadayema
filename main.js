@@ -37,6 +37,7 @@
   // ---------- Portada ----------
   $("#hero-media").innerHTML = media(C.imagenes.portada, "Foto de portada", `${C.novios.nombre1} y ${C.novios.nombre2}`);
   if (!C.imagenes.portada) $(".hero").classList.add("hero--noimg");
+  else if (C.imagenes.textoPortada === "arriba") $(".hero").classList.add("hero--top");
 
   // ---------- Galería ----------
   const fotos = C.imagenes.galeria || [];
@@ -44,6 +45,66 @@
   $("#galeria").innerHTML = fotos
     .map((src, i) => `<div class="gallery__item">${media(src, `Foto ${i + 1}`, "")}</div>`)
     .join("");
+  if (fotos.length > 1) carrusel($("#galeria"), $("#galeria-dots"), fotos.length);
+
+  // Carrusel infinito: se clonan las fotos a ambos lados y, cuando el scroll
+  // cae en un clon, se salta sin animación a la foto original equivalente.
+  function carrusel(track, dotsBox, n) {
+    const originales = Array.from(track.children);
+    const clonar = (el) => {
+      const c = el.cloneNode(true);
+      c.setAttribute("aria-hidden", "true");
+      return c;
+    };
+    originales.forEach((el) => track.appendChild(clonar(el)));
+    originales.slice().reverse().forEach((el) => track.insertBefore(clonar(el), track.firstChild));
+    // Orden: [clones n] [originales n] [clones n]
+
+    const items = track.children;
+    const centro = (i) => items[i].offsetLeft - (track.clientWidth - items[i].offsetWidth) / 2;
+    const paso = () => items[1].offsetLeft - items[0].offsetLeft;
+    const actual = () => Math.round((track.scrollLeft - centro(0)) / paso());
+    const ir = (i, suave) => track.scrollTo({ left: centro(i), behavior: suave ? "smooth" : "auto" });
+
+    dotsBox.innerHTML = Array.from({ length: n }, (_, k) =>
+      `<button type="button" aria-label="Foto ${k + 1}"></button>`).join("");
+    const dots = Array.from(dotsBox.children);
+    dots.forEach((d, k) => d.addEventListener("click", () => { ir(n + k, true); pausar(); }));
+    const marcar = () => {
+      const k = ((actual() % n) + n) % n;
+      dots.forEach((d, j) => d.classList.toggle("is-on", j === k));
+    };
+
+    const normalizar = () => {
+      const i = actual();
+      if (i < n) ir(i + n, false);
+      else if (i >= 2 * n) ir(i - n, false);
+    };
+
+    let finScroll;
+    track.addEventListener("scroll", () => {
+      marcar();
+      clearTimeout(finScroll);
+      finScroll = setTimeout(normalizar, 140);
+    }, { passive: true });
+
+    // Avance automático (se pausa mientras la persona desliza con el dedo)
+    const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let pausadoHasta = 0;
+    const pausar = () => (pausadoHasta = Date.now() + 5000);
+    ["pointerdown", "touchstart", "wheel"].forEach((ev) =>
+      track.addEventListener(ev, pausar, { passive: true }));
+    if (!reducido) {
+      setInterval(() => {
+        if (document.hidden || Date.now() < pausadoHasta) return;
+        ir(actual() + 1, true);
+      }, (C.imagenes.segundosPorFoto || 3.5) * 1000);
+    }
+
+    const inicio = () => { ir(n, false); marcar(); };
+    requestAnimationFrame(inicio);
+    window.addEventListener("resize", () => ir(actual(), false));
+  }
 
   // ---------- Eventos + mapas ----------
   $("#eventos").innerHTML = C.eventos

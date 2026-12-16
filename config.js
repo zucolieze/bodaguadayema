@@ -21,8 +21,11 @@ window.INVITACION = {
   zonaHoraria: "-03:00",
 
   imagenes: {
-    portada: "",            // Foto principal (vertical queda mejor)
-    galeria: ["", "", ""],  // Agregá o quitá elementos según la cantidad de fotos
+    portada: "img/portada.jpg", // Foto principal (vertical queda mejor)
+    // Dónde van los nombres sobre la foto: "arriba" o "abajo" (que no tapen a los novios)
+    textoPortada: "arriba",
+    galeria: ["img/foto1.jpg", "img/foto2.jpg", "img/foto3.jpg"], // Agregá o quitá fotos
+    segundosPorFoto: 3.5, // Velocidad del carrusel automático
   },
 
   bienvenida: {
@@ -54,7 +57,7 @@ window.INVITACION = {
   dressCode: {
     mostrar: true,
     titulo: "Dress code",
-    texto: "[Ej: Elegante sport]",
+    texto: "Elegante sport",
     // Nota al pie (vacío = no se muestra)
     nota:
       "El blanco está reservado exclusivamente para la novia. Y no, el marfil, el crema, el hueso, el perla y el “es beige clarito, no se nota” tampoco cuentan. Ya sabemos que te queda divino, pero ese día no. 😉",

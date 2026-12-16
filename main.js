@@ -24,6 +24,7 @@
 
   // ---------- Secciones opcionales ----------
   if (C.dressCode && C.dressCode.mostrar === false) $("#dresscode").hidden = true;
+  if (!C.celebracion || C.celebracion.mostrar === false) $("#celebracion").hidden = true;
   if (C.regalos && C.regalos.mostrar === false) $("#regalos").hidden = true;
 
   // ---------- Fecha ----------

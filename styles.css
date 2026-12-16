@@ -114,6 +114,7 @@ img { max-width: 100%; display: block; }
 .section--dark { background: var(--dark); color: var(--bg); }
 .section--dark .lead { color: rgba(247,243,236,.8); }
 .section--flush { padding: 0; }
+#galeria-section { padding-top: 3rem; }
 .section--flush > * { max-width: none; }
 
 .eyebrow {

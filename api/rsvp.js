@@ -1,4 +1,4 @@
-const { insert, clean, parseBody } = require("./_supabase");
+const { insert, clean, parseBody, fail } = require("./_supabase");
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
@@ -24,7 +24,6 @@ module.exports = async (req, res) => {
     });
     return res.status(200).json({ ok: true });
   } catch (err) {
-    console.error(err);
-    return res.status(500).json({ error: "No se pudo guardar" });
+    return fail(res, err, "No se pudo guardar");
   }
 };

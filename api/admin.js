@@ -5,7 +5,7 @@
 // Necesita SUPABASE_SERVICE_ROLE_KEY: la anon key no puede leer las tablas.
 
 const crypto = require("crypto");
-const { request, clean, parseBody } = require("./_supabase");
+const { request, clean, parseBody, fail } = require("./_supabase");
 
 function sameSecret(a, b) {
   if (!a || !b) return false;
@@ -83,7 +83,6 @@ module.exports = async (req, res) => {
     res.setHeader("Allow", "GET, POST, PATCH, DELETE");
     return res.status(405).json({ error: "Método no permitido" });
   } catch (err) {
-    console.error(err);
-    return res.status(500).json({ error: "Error con la base de datos" });
+    return fail(res, err, "Error con la base de datos");
   }
 };

@@ -25,7 +25,7 @@ window.INVITACION = {
     // Dónde van los nombres sobre la foto: "arriba" o "abajo" (que no tapen a los novios)
     textoPortada: "arriba",
     galeria: ["img/foto1.jpg", "img/foto2.jpg", "img/foto3.jpg"], // Agregá o quitá fotos
-    segundosPorFoto: 0.5, // Velocidad del carrusel automático
+    segundosPorFoto: 1.5, // Velocidad del carrusel automático
   },
 
   bienvenida: {
@@ -53,6 +53,15 @@ window.INVITACION = {
       linkMaps: "https://maps.app.goo.gl/H9xS17EtF2bKkDah8?g_st=iw",
     },
   ],
+
+  // Texto entre los lugares y el carrusel de fotos
+  celebracion: {
+    mostrar: true,
+    titulo: "Un dulce encuentro",
+    texto:
+      "Los invitamos a celebrar nuestro amor con un brindis y una mesa de postres, compartiendo una noche llena de música, baile y alegría.",
+    nota: "La celebración no incluirá servicio de cena.",
+  },
 
   dressCode: {
     mostrar: true,

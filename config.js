@@ -17,7 +17,7 @@ window.INVITACION = {
   },
 
   // Fecha y hora del evento (formato: AAAA-MM-DDTHH:MM, hora local Argentina)
-  fecha: "2027-03-20T18:00",
+  fecha: "2027-01-29T20:45",
   zonaHoraria: "-03:00",
 
   imagenes: {

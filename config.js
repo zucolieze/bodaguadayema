@@ -25,7 +25,7 @@ window.INVITACION = {
     // Dónde van los nombres sobre la foto: "arriba" o "abajo" (que no tapen a los novios)
     textoPortada: "arriba",
     galeria: ["img/foto1.jpg", "img/foto2.jpg", "img/foto3.jpg"], // Agregá o quitá fotos
-    segundosPorFoto: 3.5, // Velocidad del carrusel automático
+    segundosPorFoto: 0.5, // Velocidad del carrusel automático
   },
 
   bienvenida: {
@@ -69,9 +69,9 @@ window.INVITACION = {
     texto:
       "Tu presencia es nuestro mejor regalo. Si además querés hacernos un presente, te dejamos nuestros datos:",
     datos: [
-      { etiqueta: "Alias", valor: "[EMAGUADANALA]" },
-      { etiqueta: "CBU", valor: "[4530000800018259894574]" },
-      { etiqueta: "Titular", valor: "[Guadalupe Sanchez]" },
+      { etiqueta: "Alias", valor: "EMAGUADANALA" },
+      { etiqueta: "CBU", valor: "4530000800018259894574" },
+      { etiqueta: "Titular", valor: "Guadalupe Sanchez" },
     ],
   },
 
@@ -93,7 +93,7 @@ window.INVITACION = {
   confirmacion: {
     titulo: "Confirmá tu asistencia",
     texto: "Nos ayuda mucho que nos confirmes antes del",
-    fechaLimite: "[1 de marzo]",
+    fechaLimite: "Lunes 18 de Enero",
   },
 
   cierre: {

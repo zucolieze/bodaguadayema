@@ -37,17 +37,17 @@ window.INVITACION = {
   eventos: [
     {
       titulo: "Ceremonia",
-      hora: "18:00 hs",
-      lugar: "[Nombre del lugar]",
-      direccion: "Plaza de Mayo, Buenos Aires, Argentina",
-      linkMaps: "",
+      hora: "20:45 hs",
+      lugar: "Parroquia San Jose",
+      direccion: "Domingo Faustino Sarmiento, Dr. H. G. Rosa &, Huanguelén, Provincia de Buenos Aires",
+      linkMaps: "https://maps.app.goo.gl/qXD2isF519irAmyHA?g_st=iw",
     },
     {
       titulo: "Fiesta",
-      hora: "20:00 hs",
-      lugar: "[Nombre del salón]",
-      direccion: "Obelisco, Buenos Aires, Argentina",
-      linkMaps: "",
+      hora: "22:30 hs",
+      lugar: "The Ceres Company",
+      direccion: "C. 29, B7545 Huanguelén, Provincia de Buenos Aires",
+      linkMaps: "https://maps.app.goo.gl/H9xS17EtF2bKkDah8?g_st=iw",
     },
   ],
 

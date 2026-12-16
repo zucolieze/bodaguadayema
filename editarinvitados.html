@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Editar invitados · Guada & Ema</title>
+  <meta name="theme-color" content="#f7f3ec" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<!-- data-modo: "ver" (solo lectura) o "editar" -->
+<body data-modo="editar">
+  <main class="admin">
+    <header class="admin__head">
+      <p class="eyebrow">Guada &amp; Ema</p>
+      <h1 class="title">Lista de invitados</h1>
+      <p class="admin__mode" id="modo-label"></p>
+    </header>
+
+    <!-- Pantalla de clave -->
+    <form class="form login" id="login" hidden>
+      <div class="field">
+        <label for="clave">Clave</label>
+        <input id="clave" type="password" autocomplete="current-password" required />
+      </div>
+      <button class="btn" type="submit">Entrar</button>
+      <p class="form__status err" id="login-msg" role="status" aria-live="polite"></p>
+    </form>
+
+    <div id="app" hidden>
+      <section class="stats" id="stats" aria-label="Resumen"></section>
+
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="confirmaciones" aria-selected="true">Confirmaciones</button>
+        <button type="button" role="tab" data-tab="canciones" aria-selected="false">Música</button>
+      </div>
+
+      <section id="panel-confirmaciones">
+        <!-- Solo en modo editar -->
+        <details class="add" id="agregar" hidden>
+          <summary>+ Agregar confirmación a mano</summary>
+          <form class="form card card--form" id="form-agregar">
+            <div class="field"><label>Nombre y apellido</label><input type="text" name="nombre" maxlength="100" required /></div>
+            <div class="field"><label>¿Viene?</label>
+              <select name="asiste"><option value="si">Sí, va</option><option value="no">No va</option></select>
+            </div>
+            <div class="field"><label>Comentario</label><textarea name="mensaje" rows="2" maxlength="1000"></textarea></div>
+            <button class="btn" type="submit">Agregar</button>
+          </form>
+        </details>
+
+        <div class="toolbar">
+          <input type="search" id="buscar" placeholder="Buscar por nombre…" aria-label="Buscar por nombre" />
+          <div class="chips" role="group" aria-label="Filtrar">
+            <button type="button" class="chip is-on" data-filtro="todos">Todos</button>
+            <button type="button" class="chip" data-filtro="si">Van</button>
+            <button type="button" class="chip" data-filtro="no">No van</button>
+          </div>
+        </div>
+        <ul class="list" id="lista"></ul>
+      </section>
+
+      <section id="panel-canciones" hidden>
+        <ul class="list" id="canciones"></ul>
+      </section>
+
+      <div class="admin__actions">
+        <button class="btn btn--ghost" type="button" id="recargar">Actualizar</button>
+        <button class="btn btn--ghost" type="button" id="csv">Descargar para Excel</button>
+        <button class="link" type="button" id="salir">Cerrar sesión</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

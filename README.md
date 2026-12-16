@@ -13,6 +13,9 @@ Invitación web de una sola página, pensada para el celular. Es HTML/CSS/JS est
 | `img/` | Las fotos de los novios van acá |
 | `api/rsvp.js` | `POST /api/rsvp`: guarda la confirmación |
 | `api/musica.js` | `POST /api/musica`: guarda la sugerencia de canción |
+| `invitados.html`, `editarinvitados.html`, `admin.js`, `admin.css` | Páginas privadas para ver y editar las respuestas |
+| `api/admin.js` | Endpoint protegido con clave que usan esas páginas |
+| `vercel.json` | Hace que `/invitados` funcione sin el `.html` |
 | `supabase/schema.sql` | Tablas y permisos para Supabase |
 
 ## Puesta en marcha
@@ -47,7 +50,25 @@ https://tu-sitio.vercel.app/?invitado=Tía%20Marta
 
 ## Ver las respuestas
 
-En Supabase, desde *Table Editor*:
+### Desde la web (para los novios)
+
+| Link | Qué permite |
+|---|---|
+| `/invitados` | Ver la lista: resumen, buscador, filtro de van/no van, canciones sugeridas y descarga para Excel |
+| `/editarinvitados` | Lo mismo, más editar, borrar y agregar confirmaciones a mano, y borrar canciones |
+
+Cada link pide una clave la primera vez y después la recuerda en ese celular. Las claves se cargan en Vercel, en *Settings → Environment Variables*:
+
+- `CLAVE_INVITADOS`: la clave para ver
+- `CLAVE_EDICION`: la clave para editar, que también sirve para ver
+
+Además tiene que estar `SUPABASE_SERVICE_ROLE_KEY`, porque la anon key no puede leer las tablas. Después de cargar o cambiar variables hay que hacer *Redeploy*.
+
+Las páginas no aparecen en Google (`noindex`). Igual, lo que protege los datos es la clave y no que el link esté oculto: el endpoint `/api/admin` sin clave no devuelve nada.
+
+### Desde Supabase
+
+En *Table Editor*:
 
 - `confirmaciones`: tiene el nombre, si asiste o no y el mensaje
 - `sugerencias_musica`: tiene la canción, el artista y quién la sugirió

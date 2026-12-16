@@ -31,7 +31,7 @@ window.INVITACION = {
   bienvenida: {
     titulo: "Queremos compartirlo con vos",
     texto:
-      "[Texto de bienvenida de Guada y Ema. Por ejemplo: una frase, una cita o unas palabras sobre lo que significa para ellos este día.]",
+      "Después de tantos años de elegirnos, de crecer juntos y de compartir sueños, llegó el momento de dar un nuevo paso en nuestra historia. Y no imaginamos vivirlo sin las personas que forman parte de ella",
   },
 
   // Lugares. Con poner la dirección alcanza: el mapa y el botón "Cómo llegar"
@@ -69,9 +69,9 @@ window.INVITACION = {
     texto:
       "Tu presencia es nuestro mejor regalo. Si además querés hacernos un presente, te dejamos nuestros datos:",
     datos: [
-      { etiqueta: "Alias", valor: "[alias.de.ejemplo]" },
-      { etiqueta: "CBU", valor: "[0000000000000000000000]" },
-      { etiqueta: "Titular", valor: "[Nombre Apellido]" },
+      { etiqueta: "Alias", valor: "[EMAGUADANALA]" },
+      { etiqueta: "CBU", valor: "[4530000800018259894574]" },
+      { etiqueta: "Titular", valor: "[Guadalupe Sanchez]" },
     ],
   },
 
